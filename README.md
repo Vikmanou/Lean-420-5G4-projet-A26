@@ -3,12 +3,17 @@
 http://projecteuler.net
 
 
-## Setup
+## Usage
 
-Requires VSCode with the [Lean 4 extension](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4)
-(`leanprover.lean4`, recommended in `.vscode/extensions.json`). The extension installs
-`elan`, which fetches the toolchain pinned in `lean-toolchain` on first open.
+```sh
+lake exe cache get
+lake build
+```
 
+Check 1 file:
+```sh
+lake build ProjectEuler.P0002.Proof
+```
 
 ## C helpers (FFI)
 
