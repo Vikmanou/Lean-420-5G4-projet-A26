@@ -1,0 +1,38 @@
+name: Build devcontainer image
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - lean-toolchain
+      - lakefile.lean
+      - lake-manifest.json
+      - Pe.lean
+      - ffi/**
+      - .dockerignore
+      - .devcontainer/Dockerfile
+      - .github/workflows/image.yml
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .devcontainer/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/vikmanou/lean-420-5g4-projet-a26:v4.36.0
