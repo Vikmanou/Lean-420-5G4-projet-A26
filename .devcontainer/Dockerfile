@@ -5,7 +5,8 @@ ARG ELAN_VERSION=v4.1.2
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git zstd \
  && rm -rf /var/lib/apt/lists/* \
- && useradd -m -s /bin/bash dev
+ && useradd -m -s /bin/bash dev \
+ && mkdir /workspace && chown dev:dev /workspace
 
 USER dev
 WORKDIR /home/dev
@@ -24,3 +25,13 @@ RUN case "$(uname -m)" in x86_64) A=x86_64; S=linux;; aarch64) A=aarch64; S=linu
  && curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$V/lean-$V-$S.tar.zst" \
     | tar --zstd -x --strip-components=1 -C "$D" \
  && elan default "leanprover/lean4:v$V"
+
+# Mathlib from the cache
+WORKDIR /workspace
+COPY --chown=dev:dev lean-toolchain lakefile.lean lake-manifest.json ./
+RUN lake exe cache get
+
+# C FFI library
+COPY --chown=dev:dev Pe.lean ./
+COPY --chown=dev:dev ffi ./ffi
+RUN lake build Pe
