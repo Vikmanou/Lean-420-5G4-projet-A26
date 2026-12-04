@@ -1,0 +1,6 @@
+*
+!lean-toolchain
+!lakefile.lean
+!lake-manifest.json
+!Pe.lean
+!ffi
