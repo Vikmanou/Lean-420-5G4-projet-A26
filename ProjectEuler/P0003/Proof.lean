@@ -1,14 +1,17 @@
 module
 
 public import Mathlib
-public import ProjectEuler.P0003.Solution
+public meta import ProjectEuler.P0003.Solution
 
 public section
 
 namespace ProjectEuler.P0003
 
-/-- `solve` computes the problem -/
-theorem solve_spec : solve = sorry := by
+/-- L'énoncé de Project Euler -/
+def EstLaReponse (n : Nat) : Prop :=
+  n ∈ Nat.primeFactors 600851475143 ∧ ∀ p ∈ Nat.primeFactors 600851475143, p ≤ n
+
+theorem reponse_correcte : EstLaReponse solve := by
   sorry
 
 end ProjectEuler.P0003

@@ -1,14 +1,20 @@
 module
 
 public import Mathlib
-public import ProjectEuler.P0047.Solution
+public meta import ProjectEuler.P0047.Solution
 
 public section
 
 namespace ProjectEuler.P0047
 
-/-- `solve` computes the problem -/
-theorem solve_spec : solve = sorry := by
+def QuatreDeSuite (n : Nat) : Prop :=
+  ∀ i < 4, (n + i).primeFactors.card = 4
+
+/-- L'énoncé de Project Euler -/
+def EstLaReponse (n : Nat) : Prop :=
+  QuatreDeSuite n ∧ ∀ m < n, ¬ QuatreDeSuite m
+
+theorem reponse_correcte : EstLaReponse solve := by
   sorry
 
 end ProjectEuler.P0047
