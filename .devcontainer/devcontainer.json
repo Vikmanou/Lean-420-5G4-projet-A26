@@ -1,15 +1,20 @@
 {
-  "name": "Project Euler (Lean 4)",
-  "image": "ghcr.io/vikmanou/lean-420-5g4-projet-a26:v4.36.0",
+  "name": "420-5G4 Projet A26",
+  "image": "ghcr.io/vikmanou/lean-420-5g4-projet-a26:v4.36.0-r2",
   "remoteUser": "dev",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "workspaceFolder": "/workspace",
   "mounts": [
-    "source=pe-lake-v4.36.0,target=/workspace/.lake,type=volume"
+    "source=pe-lake-v4.36.0-r2,target=/workspace/.lake,type=volume"
   ],
   "customizations": {
     "vscode": {
-      "extensions": ["leanprover.lean4"]
+      "extensions": [
+        "leanprover.lean4@0.0.242"
+      ],
+      "settings": {
+        "extensions.autoUpdate": false
+      }
     }
   }
 }
