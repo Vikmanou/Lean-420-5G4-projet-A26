@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Pe
 public meta import ProjectEuler.P0808.Solution
 
 public section
@@ -19,11 +20,41 @@ def EstLaReponse (n : Nat) : Prop :=
   ∃ S : Finset Nat, S.card = 50 ∧ (∀ x ∈ S, EstCarrePremierReversible x) ∧
     (∀ x ∈ S, ∀ y, EstCarrePremierReversible y → y < x → y ∈ S) ∧ S.sum id = n
 
-/-- Les exemples de l'énoncé : 169 et 961. -/
-theorem exemples : EstCarrePremierReversible 169 ∧ EstCarrePremierReversible 961 := by
-  sorry
+/-- `Pe.inverse` (calculé chiffre par chiffre) donne bien `inverse`. -/
+theorem inverseAux_eq (n acc : Nat) :
+    Pe.inverseAux n acc =
+      acc * 10 ^ (Nat.digits 10 n).length + Nat.ofDigits 10 (Nat.digits 10 n).reverse := by
+  induction n using Nat.strong_induction_on generalizing acc with
+  | _ n ih =>
+    rw [Pe.inverseAux]
+    split_ifs with h
+    · subst h
+      simp
+    · rw [ih (n / 10) (by omega), Nat.digits_def' (n := n) (by norm_num) (by omega)]
+      simp [Nat.ofDigits_append, pow_succ]
+      ring
 
-/-- Hors de portée : il faudrait vérifier tous les nombres premiers jusqu'à 31 millions. -/
+theorem inverse_eq (n : Nat) : inverse n = Pe.inverse n := by
+  simp [inverse, Pe.inverse, inverseAux_eq]
+
+/-- Tout `p < n` qui passe `Pe.carreReversible` est dans `Pe.candidats n`. -/
+theorem mem_go (n : Nat) (acc : List Nat) (p : Nat)
+    (h : (p < n ∧ Pe.carreReversible p = true) ∨ p ∈ acc) : p ∈ Pe.candidats.go n acc := by
+  induction n generalizing acc with
+  | zero => simpa [Pe.candidats.go] using h
+  | succ k ih =>
+    rw [Pe.candidats.go]
+    apply ih
+    rcases h with ⟨hlt, hc⟩ | hm
+    · by_cases hpk : p = k
+      · subst hpk
+        right
+        simp [hc]
+      · left
+        exact ⟨by omega, hc⟩
+    · right
+      split <;> simp [hm]
+
 theorem reponse_correcte : EstLaReponse solve := by
   sorry
 
