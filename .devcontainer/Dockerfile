@@ -5,7 +5,7 @@ ARG LEAN4_VSCODE_VERSION=0.0.242
 ARG LEAN4_VSCODE_SHA256=c0cbb96ac65e1c1787ed37b820e06e69494539a21bb81d7bc956d0043f4c59e0
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl git procps unzip \
+ && apt-get install -y --no-install-recommends ca-certificates curl git procps unzip wget \
  && rm -rf /var/lib/apt/lists/* \
  && useradd -m -s /bin/bash dev \
  && mkdir /workspace && chown dev:dev /workspace \
